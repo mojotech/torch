@@ -151,6 +151,27 @@ defmodule Torch.FilterView do
   end
 
   @doc """
+  Generates a filter input for a `uuid` field.
+
+  Use it together with `filter_uuid/3`, which only supports the "equals" filter type.
+
+  ## Example
+
+      iex> filter_uuid_input(:post, :id, %{}) |> safe_to_string()
+      "<input id=\\"post_id_equals\\" name=\\"post[id_equals]\\" type=\\"text\\">"
+
+      iex> params = %{"post" => %{"id_equals" => "3e03842b-0bde-471b-8825-24768ef6fbc2"}}
+      iex> filter_uuid_input(:post, :id, params) |> safe_to_string()
+      "<input id=\\"post_id_equals\\" name=\\"post[id_equals]\\" type=\\"text\\" value=\\"3e03842b-0bde-471b-8825-24768ef6fbc2\\">"
+  """
+  @spec filter_uuid_input(prefix, field, map) :: Phoenix.HTML.safe()
+  def filter_uuid_input(prefix, field, params) do
+    prefix_str = to_string(prefix)
+    {name, value} = find_param(params[prefix_str], field, :equals)
+    text_input(prefix, String.to_atom(name), value: value)
+  end
+
+  @doc """
   Generates a filter datepicker input.
 
   ## Example

@@ -134,6 +134,10 @@ defmodule Torch.FilterViewTest do
       "<input id=\"post_id_equals\" name=\"post[id_equals]\" type=\"text\" value=\"#{uuid}\">"
 
     assert input_expected ==
-             safe_to_string(Torch.FilterView.filter_string_input(:post, :id, params))
+             safe_to_string(Torch.FilterView.filter_uuid_input(:post, :id, params))
+
+    expected = "<input id=\"post_id_equals\" name=\"post[id_equals]\" type=\"text\">"
+
+    assert expected == safe_to_string(Torch.FilterView.filter_uuid_input(:post, :id, %{}))
   end
 end
